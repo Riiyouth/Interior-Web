@@ -2,7 +2,7 @@
 <nav x-data="navbar()" @click.away="open = false" :class="visible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'" class="fixed top-0 left-0 right-0 bg-gray-900/70 text-gray-400 z-50 backdrop-blur-sm transition-opacity duration-800">
     <div class="container mx-auto px-4 flex items-center justify-between h-14">
         <a href="/" class="flex items-center">
-            <img src="img/logo-invert.webp" alt="Logo" class="h-11 transform transition-transform duration-150 hover:scale-95">
+            <img src="img/logos/logo-invert.webp" alt="Logo" class="h-11 transform transition-transform duration-150 hover:scale-95">
         </a>
 
         <!-- Centered menu on md+; hidden on small screens (toggler controls visibility) -->
@@ -17,10 +17,10 @@
                 @endforeach
             </ul>
         </div>
+    </div>
 
 
     <!-- Mobile off-canvas menu + backdrop -->
-    
     <!-- Backdrop -->
     <div x-show="open" x-transition.opacity class="fixed inset-0 bg-black/40 z-40 md:hidden" @click="open = false" x-cloak></div>
 
@@ -56,11 +56,11 @@
 </nav>
 
 
-    <!-- Tailwind-based bottom fixed bar (Whatsapp) -->
-    <nav class="fixed bottom-0 left-0 right-0 bg-emerald-600 text-white z-40" data-aos="fade-up">
-        <div class="container mx-auto px-4">
+<!-- Tailwind-based bottom fixed bar (Whatsapp) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-emerald-600 text-white z-40" data-aos="fade-up">
+    <div class="container mx-auto px-4">
         <ul class="flex w-full">
-        <li class="w-full"><a href="https://wa.me/85861256540" target="_blank" class="block w-full text-center py-2 font-bold">Whatsapp</a></li>
+            <li class="w-full"><a href="https://wa.me/85861256540" target="_blank" class="block w-full text-center py-2 font-bold">Whatsapp</a></li>
         </ul>
-        </div>
-    </nav>
+    </div>
+</nav>
