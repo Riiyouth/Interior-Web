@@ -3,18 +3,59 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Str;
 
 class Product extends Model
 {
+    use HasFactory;
+
     protected $table = 'products';
 
     protected $fillable = [
         'name',
+        'slug',
         'category',
         'price',
         'img',
+        'images',
         'description',
     ];
+
+    /**
+     * Casts
+     * If you store multiple images as JSON in the `images` column, cast it to array.
+     */
+    protected $casts = [
+        'images' => 'array',
+        'price' => 'decimal:2',
+    ];
+
+    /**
+     * Boot method to auto-generate slug from name on create/update
+     */
+    protected static function booted()
+    {
+        static::creating(function ($product) {
+            if (empty($product->slug) && !empty($product->name)) {
+                $product->slug = Str::slug($product->name);
+            }
+        });
+
+        static::updating(function ($product) {
+            if (empty($product->slug) && !empty($product->name)) {
+                $product->slug = Str::slug($product->name);
+            }
+        });
+    }
+
+    /**
+     * Use slug for route model binding
+     */
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
 
     /**
      * Return a usable image URL for the product.

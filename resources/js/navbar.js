@@ -3,25 +3,38 @@ document.addEventListener('alpine:init', () => {
         open: false,
         visible: true,
         hideTimer: null,
-        stopTimer: null,
-        HIDE_DELAY: 700,
-        STOP_DELAY: 700,
+        HIDE_DELAY: 300,
         init(){
-            // Scroll handler: schedule hide after continuous scrolling for HIDE_DELAY
+
+            
+            let lastY = window.scrollY || window.pageYOffset || 0;
             const onScroll = () => {
-                if (this.hideTimer === null) {
-                    this.hideTimer = setTimeout(() => {
-                        this.visible = false;
-                        this.hideTimer = null;
-                    }, this.HIDE_DELAY);
+                const y = window.scrollY || window.pageYOffset || 0;
+
+                // scrolling DOWN
+                if (y > lastY) {
+                    // schedule hide if not already scheduled and we're past a small threshold
+                    if (!this.hideTimer && y > 50 && !this.open) {
+                        this.hideTimer = setTimeout(() => {
+                            this.visible = false;
+                            this.hideTimer = null;
+                        }, this.HIDE_DELAY);
+                    }
                 }
 
-                if (this.stopTimer) clearTimeout(this.stopTimer);
-                this.stopTimer = setTimeout(() => {
-                    this.visible = true;
+                // scrolling UP -> show immediately and cancel any pending hide
+                if (y < lastY) {
                     if (this.hideTimer) { clearTimeout(this.hideTimer); this.hideTimer = null; }
-                    this.stopTimer = null;
-                }, this.STOP_DELAY);
+                    this.visible = true;
+                }
+
+                // if at top, always show
+                if (y <= 0) {
+                    if (this.hideTimer) { clearTimeout(this.hideTimer); this.hideTimer = null; }
+                    this.visible = true;
+                }
+
+                lastY = y;
             };
 
             window.addEventListener('scroll', onScroll, { passive: true });

@@ -14,9 +14,11 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('slug')->unique();
             $table->string('category')->nullable();
             $table->decimal('price', 12, 2)->nullable();
             $table->string('img')->nullable();
+            $table->json('images')->nullable();
             $table->text('description')->nullable();
             $table->timestamps();
         });

@@ -13,7 +13,8 @@
 		})->toArray();
 @endphp
 
-<div x-data="carousel()" x-init="startAutoplay()" data-slides='@json($dbSlides)' x-cloak class="relative w-full h-80 md:h-[480px] overflow-hidden bg-gray-900">
+<div x-data="carousel()" x-init="startAutoplay()" data-slides='@json($dbSlides)' x-cloak class="relative w-full h-[420px] md:h-[520px] overflow-hidden bg-gray-900 rounded-2xl shadow-2xl shadow-black/30">
+	<div class="absolute inset-0 bg-gradient-to-br from-gray-900/80 via-gray-900/30 to-gray-900/80"></div>
 	<!-- Slides container -->
 	<template x-for="(slide, idx) in slides" :key="idx">
 		<div
@@ -31,33 +32,40 @@
 			<img :src="slide.src || ''" :alt="slide.title || ''" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
 
 			<!-- Overlay to improve caption contrast -->
-			<div class="absolute inset-0 bg-black/40"></div>
+			<div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/20"></div>
 
 			<!-- Caption (left but slightly centered) -->
-			<div class="relative z-10 max-w-2xl text-left text-white px-6 py-8 md:py-12 md:px-12" :class="`ml-4 md:ml-12 w-3/4 md:w-1/2`">
-				<h3 class="text-xl md:text-3xl font-bold" x-text="slide.title"></h3>
-				<p class="mt-2 text-sm md:text-base text-white/90" x-text="slide.subtitle"></p>
-				<div class="mt-4">
-					<a x-show="slide.cta" :href="slide.ctaHref || '#'" class="inline-block bg-emerald-500 text-white px-4 py-2 rounded-md text-sm">Learn more</a>
+			<div class="relative z-10 max-w-2xl text-left text-white px-6 py-10 md:py-16 md:px-16" :class="`ml-4 md:ml-12 w-[85%] sm:w-3/4 md:w-1/2`">
+				<p class="text-xs uppercase tracking-[0.25em] text-cyan-200/80 mb-3">Interior crafted for you</p>
+				<h3 class="text-2xl md:text-4xl font-bold leading-tight drop-shadow" x-text="slide.title"></h3>
+				<p class="mt-3 text-sm md:text-lg text-white/85" x-text="slide.subtitle"></p>
+				<div class="mt-6 flex items-center gap-3">
+					<a x-show="slide.cta" :href="slide.ctaHref || '#'" class="relative inline-flex items-center justify-center p-0.5 overflow-hidden text-sm font-medium rounded-lg group bg-gradient-to-br from-cyan-500 to-purple-500 group-hover:from-cyan-500 group-hover:to-purple-500 hover:text-white focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800">
+						<span class="relative px-5 py-2.5 transition-all ease-in duration-75 bg-slate-900 rounded-lg group-hover:bg-transparent leading-5 flex items-center gap-2 font-semibold text-white">Learn more</span>
+					</a>
+					<button @click="next()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 border border-white/10 text-white hover:bg-white/15 transition">
+						Next
+						<img src="{{ asset('img/svg/chevron.svg') }}" alt="Next" class="w-4 h-4 -rotate-90">
+					</button>
 				</div>
 			</div>
 		</div>
 	</template>
 
-	<!-- Left/Right controls -->
-	<button @click="prev()" class="absolute left-2 top-1/2 -translate-y-1/2 z-20 p-2 bg-black/30 text-white rounded-full hover:bg-black/50">
-		<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+	<!-- Left/Right controls (hidden on sm/md) -->
+	<button @click="prev()" class="hidden lg:inline-flex absolute left-4 top-1/2 -translate-y-1/2 z-20 p-3 bg-white/10 text-white rounded-full border border-white/10 hover:bg-white/20 hover:border-cyan-400/60 cursor-pointer backdrop-blur">
+		<img src="{{ asset('img/svg/chevron.svg') }}" alt="Previous" class="w-5 h-5 rotate-90">
 	</button>
-	<button @click="next()" class="absolute right-2 top-1/2 -translate-y-1/2 z-20 p-2 bg-black/30 text-white rounded-full hover:bg-black/50">
-		<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+	<button @click="next()" class="hidden lg:inline-flex absolute right-4 top-1/2 -translate-y-1/2 z-20 p-3 bg-white/10 text-white rounded-full border border-white/10 hover:bg-white/20 hover:border-cyan-400/60 cursor-pointer backdrop-blur">
+		<img src="{{ asset('img/svg/chevron.svg') }}" alt="Next" class="w-5 h-5 -rotate-90">
 	</button>
 
 	<!-- Indicators -->
-	<div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+	<div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-3 px-4 py-2 rounded-full bg-black/30 backdrop-blur">
 		<template x-for="(slide, idx) in slides" :key="idx">
 			<button @click="goTo(idx)"
-					:class="idx === current ? 'bg-white' : 'bg-white/50'"
-					class="w-3 h-3 rounded-full" aria-label="Slide indicator"></button>
+					:class="idx === current ? 'w-6 bg-white shadow' : 'w-3 bg-white/60'"
+					class="h-3 rounded-full cursor-pointer transition-all" aria-label="Slide indicator"></button>
 		</template>
 	</div>
 </div>

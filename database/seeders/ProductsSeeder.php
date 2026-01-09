@@ -42,7 +42,9 @@ class ProductsSeeder extends Seeder
                 [
                     'category' => $s['category'],
                     'price' => $s['price'],
-                    'img' => $s['img'],
+                        // keep single `img` for backward-compatibility and add `images` JSON array
+                        'img' => $s['img'],
+                        'images' => [$s['img']],
                     'description' => $s['description'],
                 ]
             );

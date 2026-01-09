@@ -14,6 +14,3 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
-/* Bootstrap has been removed. If a legacy `visibility: collapse` issue remains,
-   convert affected components to Tailwind or add a local component-scoped fix.
-*/
